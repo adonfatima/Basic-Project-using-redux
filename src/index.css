@@ -1,0 +1,121 @@
+:root {
+  /* --- WARM BROWN Color Palette --- */
+  /* Main background (Deep, warm brown/mocha) */
+  --color-background: #5d4037; /* Deep Mocha Brown */
+  /* Card/Component background (Lighter, creamy tone for contrast) */
+  --color-surface: #efebe9; /* Light Creamy Beige/Tan */
+  /* Text color (Light off-white/cream for good contrast on dark background) */
+  --color-text-primary: #ffffff; 
+  /* Accent color (Vibrant orange/gold for a touch of warmth and pop) */
+  --color-accent: #ff8a65; /* Light Reddish Orange/Coral */
+  /* Secondary text/borders (Subtle warm gray/brown) */
+  --color-text-secondary: #a1887f; /* Muted warm gray */
+
+  /* --- Typography --- */
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark; /* এখন ডার্ক থিম কারণ ব্যাকগ্রাউন্ড গাঢ় */
+}
+
+/* -------------------------------------------------------------------------- */
+/* BASE STYLES                                 */
+/* -------------------------------------------------------------------------- */
+
+body {
+  margin: 0;
+  /* ব্যাকগ্রাউন্ড গাঢ় বাদামী */
+  background-color: var(--color-background); 
+  /* টেক্সট সাদা/হালকা */
+  color: var(--color-text-primary); 
+  transition: background-color 0.3s, color 0.3s;
+  min-height: 100vh;
+}
+
+/* Links */
+a {
+  font-weight: 500;
+  color: var(--color-accent); /* অ্যাকসেন্ট কালার */
+  text-decoration: inherit;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: #ffccbc; /* Lighter shade of accent on hover */
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+    color: var(--color-text-primary);
+    line-height: 1.2;
+}
+
+/* -------------------------------------------------------------------------- */
+/* APP LAYOUT                                  */
+/* -------------------------------------------------------------------------- */
+
+#root {
+  max-width: 1400px; 
+  margin: 0 auto;
+  padding: 0; 
+  text-align: center;
+  display: flex;
+  flex-direction: column; 
+  min-height: 100vh;
+}
+
+/* -------------------------------------------------------------------------- */
+/* REUSED COMPONENTS                             */
+/* -------------------------------------------------------------------------- */
+
+/* Card/Panel Styling */
+.card {
+  /* কার্ডের ব্যাকগ্রাউন্ড হালকা ও ক্রিম রঙ */
+  background-color: var(--color-surface); 
+  padding: 2.5em;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* গাঢ় ব্যাকগ্রাউন্ডের জন্য শ্যাডো একটু গাঢ় */
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Button Styling */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  /* বাটন অ্যাকসেন্ট কালার */
+  background-color: var(--color-accent); 
+  color: #333333; /* বাটন টেক্সট কালারকে ডার্ক রাখা হলো যাতে ভালো কনট্রাস্ট আসে */
+  cursor: pointer;
+  transition: border-color 0.25s, background-color 0.25s, opacity 0.25s;
+}
+
+button:hover {
+  background-color: #ffab91; /* Hover effect */
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* Input Fields */
+input[type="text"],
+input[type="password"] {
+    background-color: var(--color-surface); /* হালকা ব্যাকগ্রাউন্ড */
+    color: var(--color-text-primary); /* টেক্সট কালার */
+    border: 1px solid var(--color-text-secondary);
+    padding: 0.75em;
+    border-radius: 6px;
+    margin-bottom: 1em;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.read-the-docs {
+  color: var(--color-text-secondary);
+  font-style: italic;
+}

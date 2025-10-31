@@ -1,0 +1,126 @@
+:root {
+  /* --- Color Palette --- */
+  /* Main background (soft dark gray) */
+  --color-background: #1f2937;
+  /* Card/Component background (slightly lighter) */
+  --color-surface: #374151;
+  /* Text color (soft white) */
+  --color-text-primary: #f9fafb;
+  /* Accent color (vibrant orange/red for food theme) */
+  --color-accent: #f97316;
+  /* Secondary text/borders */
+  --color-text-secondary: #9ca3af;
+
+  /* --- Typography --- */
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+}
+
+/* -------------------------------------------------------------------------- */
+/* BASE STYLES                                 */
+/* -------------------------------------------------------------------------- */
+
+body {
+  margin: 0;
+  /* Apply dark background and primary text color */
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  /* A nice transition for theme changes, if needed later */
+  transition: background-color 0.3s, color 0.3s;
+  min-height: 100vh;
+}
+
+/* Links */
+a {
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: inherit;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: #fb923c; /* Lighter shade of accent */
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+    color: var(--color-text-primary);
+    line-height: 1.2;
+}
+
+/* -------------------------------------------------------------------------- */
+/* APP LAYOUT                                  */
+/* -------------------------------------------------------------------------- */
+
+/* Target the main root container (like #root) */
+#root {
+  max-width: 1400px; /* Slightly wider */
+  margin: 0 auto;
+  padding: 0; /* Remove default padding for full-width layout control */
+  text-align: center;
+  /* Use Flexbox for cleaner component arrangement */
+  display: flex;
+  flex-direction: column; 
+  min-height: 100vh;
+}
+
+/* -------------------------------------------------------------------------- */
+/* REUSED COMPONENTS                             */
+/* -------------------------------------------------------------------------- */
+
+/* Card/Panel Styling (Used for product cards, login form, etc.) */
+.card {
+  background-color: var(--color-surface);
+  padding: 2.5em;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Button Styling */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--color-accent);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: border-color 0.25s, background-color 0.25s, opacity 0.25s;
+}
+
+button:hover {
+  background-color: #f59e0b; /* Slightly different orange on hover */
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* Input Fields (For your Login and future checkout forms) */
+input[type="text"],
+input[type="password"] {
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-text-secondary);
+    padding: 0.75em;
+    border-radius: 6px;
+    margin-bottom: 1em;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Remove unused starter CSS */
+.logo, .logo:hover, .logo.react:hover, @keyframes logo-spin, @media (prefers-reduced-motion: no-preference) {
+  /* These were removed or replaced as they are not needed for a food app */
+}
+
+.read-the-docs {
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
